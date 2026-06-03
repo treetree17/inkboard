@@ -6,6 +6,10 @@ Inkboard is an Xteink X4 firmware based on crosspet with selected safe Biscuit a
 
 Inkboard is a fork-derived firmware based on the original CrossPoint/crosspet codebase for the Xteink X4. It keeps the CrossPoint/crosspet reader and system foundation, adds selected Biscuit applications, and uses the Open X4 community SDK submodule. Upstream project licenses and notices are preserved in this repository.
 
+## User Guide
+
+See [USER_GUIDE.md](USER_GUIDE.md) for English and Chinese setup, build, flashing, WiFi connection, file transfer, reading, tools, and DeskCard instructions.
+
 ## Features
 
 ### Preserved crosspet features

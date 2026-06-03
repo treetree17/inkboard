@@ -1,463 +1,431 @@
-# CrossPoint User Guide
+# Inkboard User Guide / Inkboard 用户指南
 
-Welcome to the **CrossPoint** firmware. This guide outlines the hardware controls, navigation, and reading features of the device.
+Inkboard is firmware for the Xteink X4. It is based on the CrossPoint/crosspet reader and system foundation, with selected Biscuit apps and a DeskCard mode added.
 
-- [CrossPoint User Guide](#crosspoint-user-guide)
-  - [1. Hardware Overview](#1-hardware-overview)
-    - [Button Layout](#button-layout)
-  - [2. Power \& Startup](#2-power--startup)
-    - [Power On / Off](#power-on--off)
-    - [First Launch](#first-launch)
-  - [3. Screens](#3-screens)
-    - [3.1 Home Screen](#31-home-screen)
-    - [3.2 Reading Mode](#32-reading-mode)
-    - [3.3 Browse Files Screen](#33-browse-files-screen)
-    - [3.4 Recent Books Screen](#34-recent-books-screen)
-    - [3.5 File Transfer Screen](#35-file-transfer-screen)
-      - [3.5.1 Calibre Wireless Transfers](#351-calibre-wireless-transfers)
-    - [3.6 Settings](#36-settings)
-      - [3.6.1 Display](#361-display)
-      - [3.6.2 Reader](#362-reader)
-      - [3.6.3 Controls](#363-controls)
-      - [3.6.4 System](#364-system)
-      - [3.6.5 OPDS Servers (Multiple Libraries)](#365-opds-servers-multiple-libraries)
-      - [3.6.6 KOReader Sync Quick Setup](#366-koreader-sync-quick-setup)
-    - [3.7 Sleep Screen](#37-sleep-screen)
-    - [3.8 Tools Menu](#38-tools-menu)
-  - [4. Reading Mode](#4-reading-mode)
-    - [Page Turning](#page-turning)
-    - [Chapter Navigation](#chapter-navigation)
-    - [System Navigation](#system-navigation)
-    - [Supported Languages](#supported-languages)
-  - [5. Chapter Selection Screen](#5-chapter-selection-screen)
-  - [6. Current Limitations \& Roadmap](#6-current-limitations--roadmap)
-  - [7. Troubleshooting Issues \& Escaping Bootloop](#7-troubleshooting-issues--escaping-bootloop)
-
-
-## 1. Hardware Overview
-
-The device utilises the standard buttons on the Xteink X4 (in the same layout as the manufacturer firmware, by default):
-
-### Button Layout
-| Location        | Buttons                                              |
-| --------------- | ---------------------------------------------------- |
-| **Bottom Edge** | **Back**, **Confirm**, **Left**, **Right**           |
-| **Right Side**  | **Power**, **Volume Up**, **Volume Down**, **Reset** |
-
-Button layout can be customized in the **[Controls Settings](#363-controls)**.
-
-### Taking a Screenshot
-When the Power Button and Volume Down button are pressed at the same time, it will take a screenshot and save it in the folder `screenshots/`.
-
-Alternatively, while reading a book, press the **Confirm** button to open the reader menu and select **Take screenshot**.
+Inkboard 是 Xteink X4 固件，基于 CrossPoint/crosspet 的阅读器和系统基础，并加入了部分 Biscuit 应用与 DeskCard 桌面卡片模式。
 
 ---
 
-## 2. Power & Startup
+## English
 
-### Power On / Off
+### 1. What You Need
 
-To turn the device on or off, **press and hold the Power button for approximately half a second**.
-In the **[Controls Settings](#363-controls)** you can configure the power button to turn the device off with a short press instead of a long one.
+- Xteink X4 device.
+- USB-C data cable.
+- Windows, macOS, or Linux computer.
+- Python 3 and PlatformIO.
+- This repository cloned with submodules.
 
-To reboot the device (for example after a firmware update or if it's frozen), press and release the Reset button, and then quickly press and hold the Power button for a few seconds.
-
-### First Launch
-
-Upon turning the device on for the first time, you will be placed on the **[Home](#31-home-screen)** screen.
-
-> [!NOTE]
-> On subsequent restarts, the firmware will automatically reopen the last book you were reading.
-
----
-
-## 3. Screens
-
-### 3.1 Home Screen
-
-The Home screen is the main entry point to the firmware. From here you can navigate to **[Reading Mode](#4-reading-mode)** with the most recently read book, the **[Browse Files](#33-browse-files-screen)** screen, the **[Recent Books](#34-recent-books-screen)** screen, the **[File Transfer](#35-file-transfer-screen)** screen, or **[Settings](#36-settings)**.
-
-### 3.2 Reading Mode
-
-See [Reading Mode](#4-reading-mode) below for more information.
-
-### 3.3 Browse Files Screen
-
-The Browse Files screen acts as a file and folder browser.
-
-* **Navigate List:** Use **Left** (or **Volume Up**), or **Right** (or **Volume Down**) to move the selection cursor up and down through folders and books. You can also long-press these buttons to scroll a full page up or down.
-* **Open Selection:** Press **Confirm** to open a folder or read a selected book. 
-* **Delete Files:** Hold and release **Confirm** to delete the selected file. You will be given an option to either confirm or cancel deletion. Folder deletion is not supported.
-
-### 3.4 Recent Books Screen
-
-The Recent Books screen lists the most recently opened books in a chronological view, displaying title and author.
-
-### 3.5 File Transfer Screen
-
-The File Transfer screen allows you to upload new e-books to the device. When you enter the screen, you'll be prompted with a WiFi selection dialog and then your X4 will start hosting a web server.
-
-See the [webserver docs](./docs/webserver.md) for more information on how to connect to the web server and upload files.
-
-> [!TIP]
-> Advanced users can also manage files programmatically or via the command line using `curl`. See the [webserver docs](./docs/webserver.md) for details.
-
-### 3.5.1 Calibre Wireless Transfers
-
-CrossPoint supports sending books from Calibre using the CrossPoint Reader device plugin.
-
-1. Install the plugin in Calibre:
-   - Head to https://github.com/crosspoint-reader/calibre-plugins/releases to download the latest version of the crosspoint_reader plugin.
-   - Download the zip file.
-   - Open Calibre → Preferences → Plugins → Load plugin from file → Select the zip file.
-2. On the device: File Transfer → Connect to Calibre → Join a network.
-3. Make sure your computer is on the same WiFi network.
-4. In Calibre, click "Send to device" to transfer books.
-
-### 3.6 Settings
-
-The Settings screen allows you to configure the device's behavior. There are a few settings you can adjust:
-
-#### 3.6.1 Display
-
-- **Sleep Screen**: Which sleep screen to display when the device sleeps:
-  - "Dark" (default) - The default dark Crosspoint logo sleep screen
-  - "Light" - The same default sleep screen, on a white background
-  - "Custom" - Custom images from the SD card; see [Sleep Screen](#37-sleep-screen) below for more information
-  - "Cover" - The book cover image (Note: this is experimental and may not work as expected)
-  - "None" - A blank screen
-  - "Cover + Custom" - The book cover image, falls back to "Custom" behavior
-- **Sleep Screen Cover Mode**: How to display the book cover when "Cover" sleep screen is selected:
-  - "Fit" (default) - Scale the image down to fit centered on the screen, padding with white borders as necessary
-  - "Crop" - Scale the image down and crop as necessary to try to fill the screen (Note: this is experimental and may not work as expected)
-- **Sleep Screen Cover Filter**: What filter will be applied to the book cover when "Cover" sleep screen is selected:
-  - "None" (default) - The cover image will be converted to a grayscale image and displayed as it is
-  - "Contrast" - The image will be displayed as a black & white image without grayscale conversion
-  - "Inverted" - The image will be inverted as in white & black and will be displayed without grayscale conversion
-- **Status Bar**: Configure the status bar displayed while reading:
-  - "None" - No status bar
-  - "No Progress" - Show status bar without reading progress
-  - "Full w/ Percentage" - Show status bar with book progress (as percentage)
-  - "Full w/ Book Bar" - Show status bar with book progress (as bar)
-  - "Book Bar Only" - Show book progress (as bar)
-  - "Full w/ Chapter Bar" - Show status bar with chapter progress (as bar)
-- **Hide Battery %**: Configure where to suppress the battery percentage display in the status bar; the battery icon will still be shown:
-  - "Never" (default) - Always show battery percentage
-  - "In Reader" - Show battery percentage everywhere except in reading mode
-  - "Always" - Always hide battery percentage
-- **Refresh Frequency**: Set how often the screen does a full refresh while reading to reduce ghosting; options are every 1, 5, 10, 15, or 30 pages.
-
-- **UI Theme**: Set which UI theme to use:
-  - "Classic" - The original Crosspoint theme
-  - "Lyra" - The new theme for Crosspoint featuring rounded elements and menu icons
-  - "Lyra Extended" - Lyra, but displays 3 books instead of 1 on the **[Home Screen](#31-home-screen)**
-- **Sunlight Fading Fix**: Configure whether to enable a software-fix for the issue where white X4 models may fade when used in direct sunlight:
-  - "OFF" (default) - Disable the fix
-  - "ON" - Enable the fix
-
-#### 3.6.2 Reader
-- **Reader Font Family**: Choose the font used for reading:
-  - "Noto Serif" (default) - Google's serif font
-  - "Noto Sans" - Google's sans-serif font
-  - "Open Dyslexic" - Font designed for readers with dyslexia
-- **Reader Font Size**: Adjust the text size for reading; options are "Small", "Medium" (default), "Large", or "X Large".
-
-- **Reader Line Spacing**: Adjust the spacing between lines; options are "Tight", "Normal" (default), or "Wide".
-- **Reader Screen Margin**: Controls the screen margins in Reading Mode between 5 and 40 pixels in 5-pixel increments.
-- **Reader Paragraph Alignment**: Set the alignment of paragraphs; options are "Justified" (default), "Left", "Center", or "Right".
-- **Embedded Style**: Whether to use the EPUB file's embedded HTML and CSS stylisation and formatting; options are "ON" or "OFF".
-- **Hyphenation**: Whether to hyphenate text in Reading Mode; options are "ON" or "OFF".
-- **Reading Orientation**: Set the screen orientation for reading EPUB files:
-  - "Portrait" (default) - Standard portrait orientation
-  - "Landscape CW" - Landscape, rotated clockwise
-  - "Inverted" - Portrait, upside down
-  - "Landscape CCW" - Landscape, rotated counter-clockwise
-- **Extra Paragraph Spacing**: Set how to handle paragraph breaks:
-  - "ON" - Vertical space will be added between paragraphs in Reading Mode
-  - "OFF" - Paragraphs will not have vertical space added, but will have first-line indentation
-- **Text Anti-Aliasing**: Whether to show smooth grey edges (anti-aliasing) on text in reading mode. Note this slows down page turns slightly.
-
-#### 3.6.3 Controls
-
-- **Remap Front Buttons**: A menu for customising the function of each bottom edge button.
-- **Side Button Layout (reader)**: Swap the order of the up and down volume buttons from "Prev/Next" (default) to "Next/Prev". This change is only in effect when reading.
-
-- **Long-press Chapter Skip**: Set whether long-pressing page turn buttons skips to the next/previous chapter:
-  - "Chapter Skip" (default) - Long-pressing skips to next/previous chapter
-  - "Page Scroll" - Long-pressing scrolls a page up/down
-- **Short Power Button Click**: Controls the effect of a short click of the power button:
-  - "Ignore" (default) - Require a long press to turn off the device
-  - "Sleep" - A short press puts the device into sleep mode
-  - "Page Turn" - A short press in reading mode turns to the next page; a long press turns the device off
-
-#### 3.6.4 System
-
-- **Time to Sleep**: Set the duration of inactivity before the device automatically goes to sleep; options are 1, 5, 10 (default), 15 or 30 minutes.
-
-- **WiFi Networks**: Connect to WiFi networks for file transfers and firmware updates.
-- **KOReader Sync**: Options for setting up KOReader for syncing book progress.
-- **OPDS Servers**: Manage one or more OPDS libraries for browsing and downloading books. See [OPDS Servers (Multiple Libraries)](#365-opds-servers-multiple-libraries) below.
-- **Clear Reading Cache**: Clear the internal SD card cache.
-- **Check for updates**: Check for Crosspoint firmware updates over WiFi.
-- **Language**: Set the system language (see **[Supported Languages](#supported-languages)** for more information).
-
-#### 3.6.5 OPDS Servers (Multiple Libraries)
-
-CrossPoint supports saving multiple OPDS servers and switching between them when browsing catalogs.
-
-1. Open **Settings -> System -> OPDS Servers**.
-2. Select **Add Server** to create a new entry, or select an existing server to edit it.
-3. Configure these fields:
-  - **Server Name**: Optional display name (for example, "Home Calibre" or "Public Catalog").
-  - **OPDS Server URL**: Full catalog root URL (for Calibre Content Server, usually ends with `/opds`).
-  - **Username / Password**: Optional credentials for authenticated servers.
-4. Use **Delete Server** inside a server entry to remove it.
-
-Behavior notes:
-
-- You can store up to 8 OPDS servers.
-- OPDS authentication supports HTTP Basic auth. If you use Calibre Content Server with authentication enabled, set it to Basic (not Digest).
-
-You can also manage OPDS servers from the web interface while in File Transfer mode:
-
-1. Connect to the device web UI.
-2. Open `http://<device-ip>/settings`.
-3. Use the **OPDS Servers** card to add, edit, or delete entries.
-
-#### 3.6.6 KOReader Sync Quick Setup
-
-CrossPoint can sync reading progress with KOReader-compatible sync servers.
-It also interoperates with KOReader apps/devices when they use the same server and credentials.
-
-##### Option A: Free Public Server (`sync.koreader.rocks`)
-
-1. Register a user once (only if needed):
+Clone and prepare the repository:
 
 ```bash
-USERNAME="user"
-PASSWORD="pass"
-PASSWORD_MD5="$(printf '%s' "$PASSWORD" | openssl md5 | awk '{print $2}')"
-
-curl -i "https://sync.koreader.rocks/users/create" \
-  -H "Accept: application/vnd.koreader.v1+json" \
-  -H "Content-Type: application/json" \
-  --data "{\"username\":\"$USERNAME\",\"password\":\"$PASSWORD_MD5\"}"
+git clone --recurse-submodules https://github.com/treetree17/inkboard.git
+cd inkboard
 ```
 
-Already have KOReader Sync credentials? Skip registration; basic sync only requires using the same existing username/password on all devices.
-
-When this returns `HTTP 402` with `{"code":2002,"message":"Username is already registered."}`, pick a different username or use that existing account.
-
-2. On each CrossPoint device:
-   - Go to **Settings -> System -> KOReader Sync**.
-   - Set **Username** and **Password** (enter the plain password; CrossPoint computes MD5 internally, and use the same values on all devices).
-   - Set **Sync Server URL** to `https://sync.koreader.rocks`, or leave it empty (both use the same default KOReader sync server).
-   - Run **Authenticate**.
-
-3. While reading, press **Confirm** to open the reader menu, then select **Sync Progress**.
-   - Choose **Apply Remote** to jump to remote progress.
-   - Choose **Upload Local** to push current progress.
-
-##### Option B: Self-Hosted Server (Docker Compose)
-
-1. Start a sync server:
+If you already cloned without submodules:
 
 ```bash
-mkdir -p kosync-quickstart
-cd kosync-quickstart
-
-cat > compose.yaml <<'YAML'
-services:
-  kosync:
-    image: koreader/kosync:latest
-    ports:
-      - "7200:7200"
-      - "17200:17200"
-    volumes:
-      - ./data/redis:/var/lib/redis
-    environment:
-      - ENABLE_USER_REGISTRATION=true
-    restart: unless-stopped
-YAML
-
-# Docker
-docker compose up -d
-
-# Podman (alternative)
-podman compose up -d
+git submodule update --init --recursive
 ```
 
-> [!NOTE]
-> `ENABLE_USER_REGISTRATION=true` is convenient for first setup. After creating your users, set it to `false` (or remove it) to avoid unexpected registrations.
-
-2. Verify the server:
+Install PlatformIO if needed:
 
 ```bash
-curl -H "Accept: application/vnd.koreader.v1+json" "http://<server-ip>:17200/healthcheck"
-# Expected: {"state":"OK"}
+python -m pip install --user platformio
 ```
 
-3. Register a user once.
-CrossPoint authenticates against KOReader Sync (`koreader/kosync`) using an MD5 key, so register using the MD5 of your password:
+On Windows, `py -m platformio` is often the most reliable command form.
 
-> [!WARNING]
-> Sending a reusable MD5-derived password over plain HTTP is insecure.
-> Create unique sync-only credentials and do not reuse main account passwords.
-> Prefer `https://<server-ip>:7200` whenever traffic leaves a fully trusted LAN or when using untrusted networks.
-> Use `curl -k` only for self-signed certificate testing.
+### 2. Build Firmware
+
+Default build:
 
 ```bash
-USERNAME="user"
-PASSWORD="pass"
-PASSWORD_MD5="$(printf '%s' "$PASSWORD" | openssl md5 | awk '{print $2}')"
-
-curl -i "http://<server-ip>:17200/users/create" \
-  -H "Accept: application/vnd.koreader.v1+json" \
-  -H "Content-Type: application/json" \
-  --data "{\"username\":\"$USERNAME\",\"password\":\"$PASSWORD_MD5\"}"
+pio run -e default
 ```
 
-If this returns `HTTP 402` with `{"code":2002,"message":"Username is already registered."}`, the account already exists.
+Windows PowerShell build:
 
-4. On each CrossPoint device:
-   - Go to **Settings -> System -> KOReader Sync**.
-   - Set **Username** and **Password** (enter the plain password; CrossPoint computes MD5 internally, and use the same values on all devices).
-   - Set **Sync Server URL** to `http://<server-ip>:17200`.
-   - Run **Authenticate**.
-
-If you use the HTTPS listener, use `https://<server-ip>:7200` (`curl -k` only for self-signed certificate testing).
-
-5. While reading, press **Confirm** to open the reader menu, then select **Sync Progress**.
-   - Choose **Apply Remote** to jump to remote progress.
-   - Choose **Upload Local** to push current progress.
-
-### 3.7 Sleep Screen
-
-The **Sleep Screen** setting controls what is displayed when the device goes to sleep:
-
-| Mode | Behavior |
-|------|----------|
-| **Dark** (default) | The CrossPoint logo on a dark background. |
-| **Light** | The CrossPoint logo on a white background. |
-| **Custom** | A custom image from the SD card (see below). Falls back to **Dark** if no custom image is found. |
-| **Cover** | The cover of the currently open book. Falls back to **Dark** if no book is open. |
-| **Cover + Custom** | The cover of the currently open book. Falls back to **Custom** behavior if no book is open. |
-| **None** | A blank screen. |
-
-#### Cover settings
-
-When using **Cover** or **Cover + Custom**, two additional settings apply:
-
-- **Sleep Screen Cover Mode**: **Fit** (scale to fit, white borders) or **Crop** (scale and crop to fill the screen).
-- **Sleep Screen Cover Filter**: **None** (grayscale), **Contrast** (black & white), or **Inverted** (inverted black & white).
-
-#### Custom images
-
-To use custom sleep images, set the sleep screen mode to **Custom** or **Cover + Custom**, then place images on the SD card:
-
-- **Multiple Images (recommended):** Create a `.sleep` directory in the root of the SD card and place any number of `.bmp` images inside. One will be randomly selected each time the device sleeps. (A directory named `sleep` is also accepted as a fallback.)
-- **Single Image:** Place a file named `sleep.bmp` in the root directory. This is used as a fallback if no valid images are found in the `.sleep`/`sleep` directory.
-
-> [!TIP]
-> For best results:
-> - Use uncompressed BMP files with 24-bit color depth
-> - X4: Use a resolution of 480x800 pixels to match the device's screen resolution.
-> - X3: Use a resolution of 528x792 pixels to match the device's screen resolution.
-
----
-
-### 3.8 Tools Menu
-
-The Tools Menu provides access to a variety of games and interactive utilities to enjoy on your device.
-
-**How to Access:** From the Home screen, select **Tools** to browse the available activities.
-
-**Available Tools:**
-
-| Tool | Description |
-|------|-------------|
-| **Clock** | Display current time with date, useful as a always-on bedside clock mode. |
-| **Pomodoro** | Pomodoro timer for productivity — cycles between work and break intervals. |
-| **Daily Quote** | Read an inspirational or thought-provoking quote each day. |
-| **Conference Badge** | Create a customizable conference or event badge for display. |
-| **Virtual Pet** | Nurture a virtual pet that you can feed and interact with. |
-| **Photo Frame** | Display images from your SD card in a slideshow or static frame. |
-| **Maze Game** | Navigate through procedurally generated mazes. |
-| **Game of Life** | John Conway's classic cellular automaton simulation. |
-| **2048** | Slide tiles to combine matching numbers and reach the 2048 tile. |
-
-**Controls in Tools:**
-
-- **Up / Down (or Volume +/-):** Navigate between tools
-- **Confirm:** Enter selected tool
-- **Back:** Return to Home screen
-
----
-
-## 4. Reading Mode
-
-Once you have opened a book, the button layout changes to facilitate reading.
-
-### Page Turning
-| Action            | Buttons                              |
-| ----------------- | ------------------------------------ |
-| **Previous Page** | Press **Left** _or_ **Volume Up**    |
-| **Next Page**     | Press **Right** _or_ **Volume Down** |
-
-The role of the volume (side) buttons can be swapped in the **[Controls Settings](#363-controls)**.
-
-If the **Short Power Button Click** setting is set to "Page Turn", you can also turn to the next page by briefly pressing the Power button.
-
-### Chapter Navigation
-* **Next Chapter:** Press and **hold** the **Right** (or **Volume Down**) button briefly, then release.
-* **Previous Chapter:** Press and **hold** the **Left** (or **Volume Up**) button briefly, then release.
-
-This feature can be disabled in the **[Controls Settings](#363-controls)** to help avoid changing chapters by mistake.
-
-
-### System Navigation
-* **Return to Home:** Press the **Back** button to close the book and return to the **[Home](#31-home-screen)** screen.
-* **Return to Browse Files:** Press and hold the **Back** button to close the book and return to the **[Browse Files](#33-browse-files-screen)** screen.
-* **Chapter Menu:** Press **Confirm** to open the **[Table of Contents/Chapter Selection](#5-chapter-selection-screen)** screen.
-
-### Supported Languages
-
-CrossPoint renders text using the following Unicode character blocks, enabling support for a wide range of languages:
-
-*   **Latin Script (Basic, Supplement, Extended-A):** Covers English, German, French, Spanish, Portuguese, Italian, Dutch, Swedish, Norwegian, Danish, Finnish, Polish, Czech, Hungarian, Romanian, Slovak, Slovenian, Turkish, and others.
-*   **Cyrillic Script (Standard and Extended):** Covers Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Mongolian, and others.
-
-What is not supported: Chinese, Japanese, Korean, Vietnamese, Hebrew, Arabic, Greek and Farsi.
-
----
-
-## 5. Chapter Selection Screen
-
-Accessible by pressing **Confirm** while inside a book.
-
-1.  Use **Left** (or **Volume Up**), or **Right** (or **Volume Down**) to highlight the desired chapter.
-2.  Press **Confirm** to jump to that chapter.
-3.  *Alternatively, press **Back** to cancel and return to your current page.*
-
----
-
-## 6. Current Limitations & Roadmap
-
-Please note that this firmware is currently in active development. The following features are **not yet supported** but are planned for future updates:
-
-* **Images:** Embedded images in e-books will not render.
-* **Cover Images:** Large cover images embedded into EPUB require several seconds (~10s for ~2000 pixel tall image) to convert for sleep screen and home screen thumbnail. Consider optimizing the EPUB with e.g. https://github.com/bigbag/epub-to-xtc-converter to speed this up.
-
----
-
-## 7. Troubleshooting Issues & Escaping Bootloop
-
-If an issue or crash is encountered while using Crosspoint, feel free to raise an issue ticket and attach the serial monitor logs. The logs can be obtained by connecting the device to a computer and starting a serial monitor. Either [Serial Monitor](https://www.serialmonitor.org/) or the following command can be used:
-
-```
-pio device monitor
+```powershell
+$env:PYTHONUTF8='1'
+$env:PYTHONIOENCODING='utf-8'
+py -m platformio run -e default -j 1
 ```
 
-If the device is stuck in a bootloop, press and release the Reset button. Then, press and hold on to the configured Back button and the Power Button to boot to the Home Screen.
+The firmware image is generated at:
 
-There can be issues with broken cache or config. In this case, delete the `.crosspoint` directory on your SD card (or consider deleting only `settings.bin`, `state.bin`, or `epub_*` cache directories in the `.crosspoint/` folder).
+```text
+.pio/build/default/firmware.bin
+```
+
+### 3. Flash Over USB
+
+Connect the X4 to your computer with a USB-C data cable, then run:
+
+```bash
+pio run -e default -t upload
+```
+
+Windows PowerShell:
+
+```powershell
+$env:PYTHONUTF8='1'
+$env:PYTHONIOENCODING='utf-8'
+py -m platformio run -e default -t upload -j 1
+```
+
+If the uploader cannot find the device:
+
+- Check that the cable supports data, not only charging.
+- Close any serial monitor using the same port.
+- Press Reset on the X4 and run the upload command again.
+- Check the detected serial port in Device Manager, `pio device list`, or your OS serial device list.
+
+### 4. First Start
+
+After flashing, reset or power-cycle the X4. The firmware opens to the home screen.
+
+Basic buttons:
+
+| Location | Buttons |
+| --- | --- |
+| Bottom edge | Back, Confirm, Left, Right |
+| Right side | Power, Volume Up, Volume Down, Reset |
+
+Common actions:
+
+- Left/Right or Volume Up/Down: move selection or turn pages.
+- Confirm: open the selected item.
+- Back: return to the previous screen.
+- Power: sleep or wake, depending on settings.
+- Reset: reboot the device.
+
+### 5. Connect to WiFi
+
+Open:
+
+```text
+Settings > System > WiFi Networks
+```
+
+Select your network, enter the password, and save it. Saved WiFi credentials are used by file transfer, OPDS/Calibre, OTA update, and DeskCard refresh.
+
+### 6. Transfer Books
+
+Inkboard supports EPUB, XTC, TXT, Markdown, and image-related reader workflows inherited from CrossPoint/crosspet.
+
+To upload files from a browser:
+
+1. Open `File Transfer` from the home screen.
+2. Select or connect to a WiFi network.
+3. The X4 starts a local web server and shows an address on screen.
+4. Open that address from a computer or phone on the same WiFi.
+5. Upload books through the web page.
+
+For Calibre wireless transfer:
+
+1. Put the X4 and computer on the same WiFi.
+2. Open the file transfer or Calibre connection workflow on the X4.
+3. Use the CrossPoint Reader Calibre plugin or Calibre wireless transfer workflow.
+
+### 7. Reading
+
+From the home screen, open a recent book or browse files.
+
+Reader controls:
+
+- Left or Volume Up: previous page.
+- Right or Volume Down: next page.
+- Confirm: open reader menu.
+- Back: leave the reader or go back.
+
+Reader settings include font family, font size, line spacing, margins, paragraph alignment, embedded EPUB styling, hyphenation, orientation, status bar, and refresh frequency.
+
+### 8. Tools and Apps
+
+Open:
+
+```text
+Tools
+```
+
+Preserved CrossPoint/crosspet tools include Clock, Weather, Pomodoro, Virtual Pet, Sleep Image Picker, Chess, Caro, Sudoku, Minesweeper, and 2048.
+
+Imported Biscuit games:
+
+- Casino, Snake, Tetris, Maze, Dice Roller, Game of Life, Voronoi, Matrix Rain.
+
+Imported Biscuit tools:
+
+- Calculator, QR Generator, Barcode Generator, Morse Code, Unit Converter, Cipher Tools, TOTP, Habit Tracker, Countdown, Etch-A-Sketch, Medical Card, SD File Browser, WiFi QR Share, Event Logger.
+
+Passive network tools:
+
+- WiFi Scanner, BLE Scanner, Tracker Detector, Security Sweep, Host Scanner, Vendor Lookup, BLE Proximity, WiFi Heat Map, Signal Locator.
+
+These network tools use standard passive WiFi/BLE scan or local-network APIs.
+
+### 9. DeskCard Mode
+
+Open:
+
+```text
+Tools > DeskCard
+```
+
+DeskCard turns the X4 into a low-power desktop information card.
+
+Behavior:
+
+- Confirm: manually fetch and render the current card frame.
+- Right: sleep after rendering or enter sleep-card behavior.
+- BLE wake trigger: listens for a standard BLE advertisement containing `x4-deskcard`.
+- After a wake-triggered refresh, WiFi turns off and the ESP32-C3 enters deep sleep while the e-paper image remains visible.
+
+Server endpoint expected by the firmware:
+
+```text
+GET http://deskcard.local/x4/frame.bmp
+```
+
+Frame requirements:
+
+- BMP image.
+- 800x480 pixels.
+- 1-bit color depth.
+- Uncompressed BI_RGB.
+
+### 10. Update or Rebuild Later
+
+Pull new changes and update submodules:
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
+Then rebuild and flash again using the commands above.
+
+### 11. Troubleshooting
+
+- Build cannot find SDK libraries: run `git submodule update --init --recursive`.
+- Upload fails: check USB cable, serial port, and close serial monitors.
+- WiFi features fail: confirm WiFi credentials in settings and make sure the server/computer is on the same network.
+- DeskCard shows an error: check that `deskcard.local` resolves on your network and returns a valid 800x480 1-bit BMP.
+- Screen ghosting: increase full refresh frequency in display settings.
+- Device freezes: press Reset, then power on again.
+
+---
+
+## 中文
+
+### 1. 准备工作
+
+你需要：
+
+- Xteink X4 设备。
+- 支持数据传输的 USB-C 线。
+- Windows、macOS 或 Linux 电脑。
+- Python 3 和 PlatformIO。
+- 带子模块的本仓库。
+
+克隆并准备仓库：
+
+```bash
+git clone --recurse-submodules https://github.com/treetree17/inkboard.git
+cd inkboard
+```
+
+如果已经克隆但没有拉取子模块：
+
+```bash
+git submodule update --init --recursive
+```
+
+安装 PlatformIO：
+
+```bash
+python -m pip install --user platformio
+```
+
+Windows 上通常建议使用 `py -m platformio`。
+
+### 2. 编译固件
+
+默认编译：
+
+```bash
+pio run -e default
+```
+
+Windows PowerShell 推荐命令：
+
+```powershell
+$env:PYTHONUTF8='1'
+$env:PYTHONIOENCODING='utf-8'
+py -m platformio run -e default -j 1
+```
+
+编译产物位置：
+
+```text
+.pio/build/default/firmware.bin
+```
+
+### 3. 通过 USB 刷机
+
+用 USB-C 数据线把 X4 连接到电脑，然后运行：
+
+```bash
+pio run -e default -t upload
+```
+
+Windows PowerShell：
+
+```powershell
+$env:PYTHONUTF8='1'
+$env:PYTHONIOENCODING='utf-8'
+py -m platformio run -e default -t upload -j 1
+```
+
+如果无法找到设备：
+
+- 确认 USB-C 线支持数据传输，不只是充电线。
+- 关闭占用串口的串口监视器或其他程序。
+- 按一下 X4 的 Reset，再重新运行刷机命令。
+- 用设备管理器、`pio device list` 或系统串口列表确认串口是否出现。
+
+### 4. 首次启动
+
+刷机完成后，重启或重新上电 X4。系统会进入主屏幕。
+
+按键：
+
+| 位置 | 按键 |
+| --- | --- |
+| 底边 | Back、Confirm、Left、Right |
+| 右侧 | Power、Volume Up、Volume Down、Reset |
+
+常用操作：
+
+- Left/Right 或 Volume Up/Down：移动选择或翻页。
+- Confirm：打开选中项目。
+- Back：返回上一层。
+- Power：休眠或唤醒，具体行为取决于设置。
+- Reset：重启设备。
+
+### 5. 连接 WiFi
+
+进入：
+
+```text
+Settings > System > WiFi Networks
+```
+
+选择网络，输入密码并保存。保存后的 WiFi 会用于文件传输、OPDS/Calibre、OTA 更新和 DeskCard 刷新。
+
+### 6. 传输书籍
+
+Inkboard 支持 CrossPoint/crosspet 继承来的 EPUB、XTC、TXT、Markdown 以及相关图片阅读流程。
+
+通过浏览器上传：
+
+1. 在主屏幕打开 `File Transfer`。
+2. 选择或连接 WiFi。
+3. X4 会启动本地网页服务器，并在屏幕上显示访问地址。
+4. 用同一 WiFi 下的电脑或手机浏览器打开该地址。
+5. 在网页中上传书籍。
+
+通过 Calibre 无线传输：
+
+1. 让 X4 和电脑连接到同一个 WiFi。
+2. 在 X4 上打开文件传输或 Calibre 连接流程。
+3. 使用 CrossPoint Reader Calibre 插件或 Calibre 的无线传输流程发送书籍。
+
+### 7. 阅读
+
+在主屏幕打开最近阅读，或通过文件浏览器选择书籍。
+
+阅读器按键：
+
+- Left 或 Volume Up：上一页。
+- Right 或 Volume Down：下一页。
+- Confirm：打开阅读菜单。
+- Back：退出阅读或返回。
+
+可调设置包括字体、字号、行距、边距、段落对齐、EPUB 内嵌样式、断字、屏幕方向、状态栏和刷新频率。
+
+### 8. 工具和应用
+
+进入：
+
+```text
+Tools
+```
+
+保留的 CrossPoint/crosspet 工具包括 Clock、Weather、Pomodoro、Virtual Pet、Sleep Image Picker、Chess、Caro、Sudoku、Minesweeper 和 2048。
+
+导入的 Biscuit 游戏：
+
+- Casino、Snake、Tetris、Maze、Dice Roller、Game of Life、Voronoi、Matrix Rain。
+
+导入的 Biscuit 工具：
+
+- Calculator、QR Generator、Barcode Generator、Morse Code、Unit Converter、Cipher Tools、TOTP、Habit Tracker、Countdown、Etch-A-Sketch、Medical Card、SD File Browser、WiFi QR Share、Event Logger。
+
+被动网络工具：
+
+- WiFi Scanner、BLE Scanner、Tracker Detector、Security Sweep、Host Scanner、Vendor Lookup、BLE Proximity、WiFi Heat Map、Signal Locator。
+
+这些网络工具只使用标准的被动 WiFi/BLE 扫描或本地网络 API。
+
+### 9. DeskCard 模式
+
+进入：
+
+```text
+Tools > DeskCard
+```
+
+DeskCard 会把 X4 变成低功耗桌面信息卡。
+
+行为：
+
+- Confirm：手动获取并显示当前卡片画面。
+- Right：进入睡眠卡片行为。
+- BLE 唤醒触发：监听包含 `x4-deskcard` 的标准 BLE 广播。
+- BLE 触发刷新完成后，WiFi 会关闭，ESP32-C3 进入深度睡眠，电子纸画面保持显示。
+
+固件期望的服务端接口：
+
+```text
+GET http://deskcard.local/x4/frame.bmp
+```
+
+图片要求：
+
+- BMP 图片。
+- 800x480 像素。
+- 1-bit 色深。
+- 未压缩 BI_RGB。
+
+### 10. 后续更新或重新编译
+
+拉取新代码并更新子模块：
+
+```bash
+git pull
+git submodule update --init --recursive
+```
+
+然后按前面的命令重新编译并刷机。
+
+### 11. 常见问题
+
+- 编译时找不到 SDK 库：运行 `git submodule update --init --recursive`。
+- 刷机失败：检查 USB 数据线、串口和串口监视器占用。
+- WiFi 功能失败：检查 WiFi 密码，并确认电脑或服务器与 X4 在同一网络。
+- DeskCard 报错：确认网络中能解析 `deskcard.local`，并返回合法的 800x480、1-bit BMP。
+- 屏幕残影明显：在显示设置中提高全刷频率。
+- 设备卡住：按 Reset，然后重新开机。
