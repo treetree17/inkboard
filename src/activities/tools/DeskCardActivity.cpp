@@ -4,11 +4,11 @@
 #include <BLEDevice.h>
 #include <BLEScan.h>
 #include <HalDisplay.h>
+#include <HalGPIO.h>
+#include <HalPowerManager.h>
 #include <HTTPClient.h>
 #include <I18n.h>
-#include <InputManager.h>
 #include <WiFi.h>
-#include <esp_sleep.h>
 
 #include "WifiCredentialStore.h"
 #include "components/UITheme.h"
@@ -173,8 +173,8 @@ void DeskCardActivity::enterSleepCard() {
   WiFi.disconnect(false);
   WiFi.mode(WIFI_OFF);
   BLEDevice::deinit(false);
-  esp_deep_sleep_enable_gpio_wakeup(1ULL << InputManager::POWER_BUTTON_PIN, ESP_GPIO_WAKEUP_GPIO_LOW);
-  esp_deep_sleep_start();
+  display.deepSleep();
+  powerManager.startDeepSleep(gpio, false, 0);
 }
 
 bool DeskCardActivity::pollBleWake() {

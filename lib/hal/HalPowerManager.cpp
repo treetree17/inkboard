@@ -117,6 +117,10 @@ uint16_t HalPowerManager::getBatteryPercentage() const {
     return _batteryCachedPercent;
   }
   static const BatteryMonitor battery = BatteryMonitor(BAT_GPIO0);
+  const unsigned long now = millis();
+  if (_batteryLastPollMs != 0 && (now - _batteryLastPollMs) < BATTERY_POLL_MS) {
+    return _batteryCachedPercent / 10;
+  }
 
   // smooth the battery %.
   if (_batteryCachedPercent == 0) {
@@ -124,6 +128,7 @@ uint16_t HalPowerManager::getBatteryPercentage() const {
   } else {
     _batteryCachedPercent = (_batteryCachedPercent * 9 + battery.readPercentage() * 10) / 10;
   }
+  _batteryLastPollMs = now;
   return _batteryCachedPercent / 10;
 }
 
